@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "13f450c63c878896c0247e658e817bddf5c20ac64e4c98bf6c08745086d16e29",
-      "source": {
-        "revision": "57d0d5e8ee77e2cf0a8f026e794f5ab6a76b4390",
-        "path": "README.md",
-        "sha256": "a5699fabd4547831c31cd2eeae35e2fe943b02c8dabf34f5ad9cc1d8a074e216",
-        "authors": [
-          "Ronald L. Graham"
-        ],
-        "locator": "Some Open Questions, Question 3, printed p. 34 in Graham (1971), restated on printed p. 57 in Erdős and Graham (1980).",
-        "prior_credit": "Ronald L. Graham recorded the powers of two and Fibonacci examples in 1971. Jesse Geneson gave the full classification in Theorem 1, with the two constructions in Section 3."
-      },
       "reading": {
         "en": {
           "statement": "For integers $0\\le m<n$, classify the pairs $(m,n)$ for which there is a nondecreasing integer sequence that remains complete after every deletion of exactly $m$ terms and is incomplete after every deletion of exactly $n$ terms.\n\nProve that such a sequence exists if and only if $m\\le 1$. In particular, determine whether one exists for $(m,n)=(2,3)$.",
@@ -35,7 +23,43 @@
           "title": "完备数列的有限删项分类（Erdős 第 348 题）",
           "value": "刻画哪些删项数可以在同一数列中同时实现，使任意删去较少项时保持完备，而任意删去指定的较多项时失去完备性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "m=0 对应空删集。n=0、m=n 与 m>n 在题域外。n=1 和 n=2 分别由二的幂与双初始一斐波那契见证给出最小例。m=2、n=3 由必要性排除。",
+        "correspondence": {
+          "conclusion": "所有可行对恰为 m=0、n≥1 或 m=1、n≥2。Geneson v1 定理 1 支持证明整个等价式，其中 (2,3) 的无解是一个实例。",
+          "correspondence": "固定 Formal Conjectures 声明的集合等式逐对取成员关系后给出同一双向条件。Filter.atTop 展开成自然数阈值，对已删位置置零与从有限取项集剔除它们给出相同的和。",
+          "definitions": "原文的有限支撑零一系数对应有限下标集。删项移除出现位置，重复值按重数保留。完备对应逐删集存在阈值并覆盖其后的每个整数。",
+          "hypotheses": "双语题面取非负整数参数 m<n，见证为一条非降整数数列。Lean 以自然数参数、Monotone 和两个精确基数上的全称删集量词表达，整数见证与自然数见证的存在性等价。",
+          "reviewer": "site-review-g8O_g9BADybJ-x0Lth28Koi6YJ3vrPLRzmW8hVoKUFo",
+          "scope": "覆盖原第 3 问的全部有限删项数和末句特例。第 4 问的无限删项及增长率、相邻指数取整参数问题和交错序列问题各有独立范围。",
+          "source_statement": "Graham 1971 年印本第 34 页第 3 问要求分类同时满足 C(m) 和 N(n) 的删项数，并追问 (2,3)。Erdős 与 Graham 在 1980 年印本第 57 页重述该题。"
+        },
+        "dependencies": "冻结文件从 Mathlib 使用自然数、单调性和有限集求和。Geneson v1 第 2 节和第 4 节承担排除，第 3 节承担构造。同版 Formal Conjectures 文件用于核对形式化命题。",
+        "domains": "计数和下标在自然数上。原刊的正整数情形可按值重排，因为 N(n) 与原列完备性排除了无限重数。对非降整数列，最终常值与 N(n) 冲突。无上界时只有有限个非正项，去零、将负项变号并重排后，对每个对应删集的和集只作平移。",
+        "evidence": {
+          "audit_sha256": "a6f4241b1b557431cb30a7c919f4f9995517ac71381be70cb5265d8b44d9f1b3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6b642302d6aa1aef680bff7457b54d635b8de7ac7ff1052d1ff3aeb3e2e08039"
+        },
+        "nonvacuity": "任给有限大小，下标集合都存在。两类显式无限数列实现容许的两行参数。每个完备阈值都对无界尾段提出要求。",
+        "preparer": "site-publication-57d0d5e8ee77e2cf0a8f026e794f5ab6a76b4390",
+        "reviewer": "site-review-g8O_g9BADybJ-x0Lth28Koi6YJ3vrPLRzmW8hVoKUFo",
+        "source_sha256": "a5699fabd4547831c31cd2eeae35e2fe943b02c8dabf34f5ad9cc1d8a074e216",
+        "target_digest": "13f450c63c878896c0247e658e817bddf5c20ac64e4c98bf6c08745086d16e29"
+      },
+      "source": {
+        "authors": [
+          "Ronald L. Graham"
+        ],
+        "locator": "Some Open Questions, Question 3, printed p. 34 in Graham (1971), restated on printed p. 57 in Erdős and Graham (1980).",
+        "path": "README.md",
+        "prior_credit": "Ronald L. Graham recorded the powers of two and Fibonacci examples in 1971. Jesse Geneson gave the full classification in Theorem 1, with the two constructions in Section 3.",
+        "revision": "57d0d5e8ee77e2cf0a8f026e794f5ab6a76b4390",
+        "sha256": "a5699fabd4547831c31cd2eeae35e2fe943b02c8dabf34f5ad9cc1d8a074e216"
+      },
+      "state": "ready",
+      "target_digest": "13f450c63c878896c0247e658e817bddf5c20ac64e4c98bf6c08745086d16e29"
     }
   }
 }
