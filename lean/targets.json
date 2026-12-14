@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "13f450c63c878896c0247e658e817bddf5c20ac64e4c98bf6c08745086d16e29",
       "source": {
-        "revision": "b58bc49585f448af59a44f325b344d8a69b7361c",
+        "revision": "57d0d5e8ee77e2cf0a8f026e794f5ab6a76b4390",
         "path": "README.md",
-        "sha256": "f6f82d47bd3a2563f1fa9cf1098dcf268cf80acef62f476df81bbda8c424a709",
+        "sha256": "a5699fabd4547831c31cd2eeae35e2fe943b02c8dabf34f5ad9cc1d8a074e216",
         "authors": [
           "Ronald L. Graham"
         ],
