@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 允许且只测试空删集。n=0、m=n 和 m>n 均不能满足前件。数列值允许零，删去所有零的归约不需要把相等的非零项合并。",
+      "clause": "parameter-domain-and-witness",
+      "conclusion": "自然数见证可嵌入整数。反向对非降整数见证，有上界时最终常值，同值尾项的 n 次删除保持所有和。无上界时删零、将有限多个负项变号并非降重排，对每个对应删集的和集只作整数平移，故两种删项性质均转移到正整数见证。",
+      "definitions": "Monotone 允许同值项。正整数原域的有限重数数列可以按值重排，下标双射保留删项数和全部有限项和。",
+      "dependencies": "单调性、有限下标集和自然数加法来自冻结文件的 Mathlib 导入。整数见证归约由 Geneson 第 2 节的逐删集平移证明支持。",
+      "hypotheses": "自然数 m、n 精确编码双语题面的非负整数删项数，m<n 是唯一的参数前提。C(m) 蕴含原列完备。若某值出现无限次，可仅删它的 n 个位置而保持所有有限项和，违反 N(n)，故原题见证中每个值仅出现有限次。",
+      "nonvacuity": "对任意有限 r，前 r 个下标构成大小为 r 的删集。参数满足 m<n 时，两个全称量词都有相应基数的输入。",
+      "quantifiers": "先遍历每对自然数 m、n，再在 m<n 时讨论存在同一条非降数列。见证可依赖这对参数，两种删项性质同时约束这一个见证。",
+      "scope_and_credit": "Graham 的 1971 年第 3 问沿用原文的正整数默认语境。1980 年第 57 页重述同一有限删项问，Erdős Problems 第 348 题明确采用非降整数表述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "chosen 可以是空集，其和为零。两个初始一占不同下标，因此可以分别删除或各取一次。相等的剩余项也各保留一个独立下标。",
+      "clause": "finite-indexed-representations",
+      "conclusion": "等式把有限取项和固定为目标 k，逐个 k 得到原文用有限支撑的零一系数定义的可表示整数集合。",
+      "definitions": "Finset ℕ 的元素是下标且互异。Disjoint 排除已删下标。Finset.sum 对每个保留下标取一次值，因此相等的数值可按出现次数分别加入。",
+      "dependencies": "冻结目标直接使用 Mathlib 的 Finset、Disjoint 和 Finset.sum。固定上游的 subseqSums' 在第 50 至 51 行通过存在一个有限下标集给出同一取项语义。",
+      "hypotheses": "候选和只由未删除下标贡献。固定上游的 updateFinset 把删除位置置零，从任意取项集合剔除所有这些零项保持其和，反向可直接取同一个不交集合。",
+      "nonvacuity": "自然数下标无限，删掉任意有限个之后仍有可选位置，例如选择某个未删下标的单元素集合可表示该位置上的值。",
+      "quantifiers": "对每个符合阈值的 k，可以另选一个有限下标集 chosen。chosen 在 k 的全称量词以内，取项集合可以随 k 改变。",
+      "scope_and_credit": "Graham 1971 年印本第 24 页和 Erdős 与 Graham 1980 年印本第 53 至 54 页给出有限项和与重数约定，Geneson 第 1 节明确沿用出现位置。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "阈值可以为零，但命题只需存在某个阈值。仅观察一个较小整数遗漏，无法推出目标中的不完备。",
+      "clause": "eventual-completeness",
+      "conclusion": "双语题面与 Lean 均允许阈值以下有遗漏。否定完备的逻辑展开是对任意阈值都存在至少同样大的不可表示整数。",
+      "definitions": "完备表示和集包含一个整体尾段。固定声明中 IsAddCompleteNatSeq' 的 Filter.atTop 在自然数上的最终成立等价于这一定义。",
+      "dependencies": "目标把阈值显式量化，语义对照依赖固定 AdditivelyComplete.lean 第 198 至 199 行的最终成立定义。该上游定义无需导入目标。",
+      "hypotheses": "整数阈值可提高到它与零的较大值；自然数阈值也可直接用作整数阈值。对非负数列，自然数和与其整数嵌入相符。",
+      "nonvacuity": "每一个自然数阈值都至少涵盖自身和全部后继整数，不存在空尾段。全零数列仅表示零，因此不能利用零通过完备条件。",
+      "quantifiers": "先固定数列和删集，再取一个 threshold，之后对所有不小于该阈值的 k 要求可表示。对不同删集可以采用不同阈值。",
+      "scope_and_credit": "Graham 1971 年第 24 页与合著书 1980 年第 54 页均用充分大的整数。固定的 E348 目录讨论另提到要求覆盖全部自然数的条件，该条件范围较强。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时恰好只对空删集要求完备。m=1 时两个初始一可以分别成为单独的删除对象，相关见证必须通过这两个删集。",
+      "clause": "preservation-after-exactly-m",
+      "conclusion": "复原额外删除的位置只会增加可表示的和。C(m) 因此蕴含原数列本身完备，且 m 至少为二时蕴含删任意两项仍然完备。",
+      "definitions": "C(m) 表示每一种恰删 m 个出现位置的结果都满足最终覆盖。有限集合的基数约束按位置计数，允许删去多项同值项。",
+      "dependencies": "目标由 Finset.card 与逐删集 completeAfter 表达此条件。Geneson 第 2 节的排除论证使用扩充删集再恢复位置的单调性。",
+      "hypotheses": "C(m) 与 N(n) 的参数共享同一非降数列。由于下标无限，任何大小至多 m 的删集都可扩成一个恰好 m 的删集。",
+      "nonvacuity": "大小为 m 的删集总能从自然数下标中选出，包括 m=0 的空集。二的幂与斐波那契分别提供两个允许的 m 值的实例。",
+      "quantifiers": "对所有有限删集全称量化，以基数等于 m 为触发条件。每个符合基数的删集可在 completeAfter 中另选完备阈值。",
+      "scope_and_credit": "这对应 Graham 第 3 问和 1980 年第 57 页的 C(m)，Geneson 第 3 节分别验证 m 为零或一的见证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=1 适用二的幂例子，删去某个幂会遗漏一个同余类。斐波那契从 n=2 起适用，任意更大的删集均包含一对已导致不完备的位置。",
+      "clause": "failure-after-exactly-n",
+      "conclusion": "Geneson 命题 5 由任意删两项仍完备推出每个有限规模都有一种删法保持完备。取规模 n 就与目标的全称 N(n) 矛盾。",
+      "definitions": "N(n) 意味着每一种指定规模的删法都产生无界的遗漏。删更多位置只会缩小和集，因此已出现的无界遗漏仍然存在。",
+      "dependencies": "冻结目标使用同一个 completeAfter 的否定。排除方向依赖 Geneson 第 2 节命题 5 及第 4 节证明的定理 2。",
+      "hypotheses": "与 C(m) 配对时 n>m 且 n 至少为一。反证 N(n) 只需找到一个恰删 n 项仍完备的删集，保留不同删集可能产生不同结局的逻辑。",
+      "nonvacuity": "自然数下标保证可取恰好 n 项。单项二的幂删除给出任意大的缺值，验证此条件确实检验整个尾段。",
+      "quantifiers": "外层对全部大小为 n 的删集全称量化，否定仅落在各删集的完备谓词上。对每个删集和任意阈值，都需存在至少该阈值的遗漏整数。",
+      "scope_and_credit": "Graham 与 Erdős 的原问均使用任意删项。Geneson 的排除依靠每个规模存在一个完备删集，论文将该结论用于否定 N(n)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "参数的最小可行对为 (0,1) 与 (1,2)，首个进入排除范围的对为 (2,3)。对 m≥2，必须排除所有 n>m。",
+      "clause": "full-classification",
+      "conclusion": "第 3 节用二进制展开和遗漏同余类覆盖 m=0 的整行。含两个初始一的斐波那契数列删一项后由区间归纳表示全部非负整数，删两项后有无界遗漏，再扩到任意 n≥2。两行构造与排除共同给出正向证明整个冻结命题。",
+      "definitions": "m≤1 将左侧存在性分类为 m=0 且 n≥1，或 m=1 且 n≥2。双语题面在保留原问的同时明示书面解答给出的具体判据。",
+      "dependencies": "Geneson v1 定理 1 的第 2 至 4 节给出完整双向书面论证。固定 Formal Conjectures 声明以集合等式表达同一分类，其证明体仍为 sorry。",
+      "hypotheses": "仅用同一非降数列的两项删集性质和最终完备定义。对排除方向，从 C(m) 先获得 C(2)，再应用命题 5 于任意已给定的 n。",
+      "nonvacuity": "二的幂与斐波那契给出显式无限见证。任意删两项仍完备的正整数常值一序列表明排除推理依赖于再加上 N(n)。",
+      "quantifiers": "在每对满足 m<n 的自然数参数上，双向等价同时要求排除所有 m 至少为二的见证，并为每个 m 至多为一的容许参数给出见证。",
+      "scope_and_credit": "Graham 1971 年给出原问和两个基本例子。Geneson 将全分类写成定理 1，并在第 3 节引 Brown 与 Graham 的早期斐波那契结果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "该对的两项删除保留与三项删除普遍破坏均按精确基数解释。同一结论也适用于每个更大的 n，对照原问确实计算出了答案。",
+      "clause": "explicit-two-three-subquestion",
+      "conclusion": "因为 2≤1 为假，等价式推出满足 C(2) 与 N(3) 的见证不存在。它是冻结命题成立时的推论，本站证明方向为 wishpool_solution。",
+      "definitions": "C(2) 逐一检验所有两下标删集，N(3) 逐一检验所有三下标删集。分类右侧在此实例变为自然数不等式 2≤1。",
+      "dependencies": "由冻结命题的全称实例化和必要性方向即得。Geneson 定理 1 覆盖这一对，相关归约与排除写在第 2 节。",
+      "hypotheses": "2<3 满足冻结目标摆在等价式外的前提。由 C(2) 可以应用 Geneson 命题 5，获得某个保持完备的三项删集。",
+      "nonvacuity": "自然数下标可形成有两项及三项的删集，2<3 的真前件保证本例可直接由等价式导出。",
+      "quantifiers": "将全部参数对的命题实例化为 m=2、n=3，仍需检验对任意删两项和任意删三项的两个全称条件。",
+      "scope_and_credit": "Graham 1971 年第 3 问末句单独提出此例，1980 年重述在例子后指出当时未知。它随整项分类一起由 Geneson 回答。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6b642302d6aa1aef680bff7457b54d635b8de7ac7ff1052d1ff3aeb3e2e08039",
+  "repository": "lean4human/L4H-20261214-032944-276C-ClassifyFiniteDeletionsFromCompleteSequences",
+  "reviewer_operation": "site-review-g8O_g9BADybJ-x0Lth28Koi6YJ3vrPLRzmW8hVoKUFo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接核读 1971 年原刊印本第 22、24、34 页和 1980 年书的印本第 53、54、57 页。两版所问均是对同一数列的精确删项基数与最终完备，例子仅给出可行性。按原刊默认正整数语境，C(m) 蕴含原列完备，N(n) 排除任何无限重复值，故按值非降重排不损失见证。冻结双语采用 E348 目录明确的非降整数表述。对无上界的非降整数列，各删集归约到正整数列时，每个幸存负项由负变正只使和集平移该项的绝对值，删除零的位置对和集无影响，非零下标保持一一对应。若数列有上界，最终常值使删除 n 个常值尾项保留原和集，无法成为见证。Geneson 定理 1 在第 2 节命题 5 与第 4 节定理 2 支持的排除方向之外，还在第 3 节验证两个构造，得出 m≤1 的精确分类。代入 (2,3) 得否定答案。固定 Lean 的存在性等价式回答全部参数范围，因此支持正向证明冻结命题。",
+  "source_digest": "a5699fabd4547831c31cd2eeae35e2fe943b02c8dabf34f5ad9cc1d8a074e216",
+  "target_id": "proposition"
+}
